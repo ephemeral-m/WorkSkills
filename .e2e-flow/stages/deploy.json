@@ -1,0 +1,69 @@
+{
+  "description": "CI/CD pipeline and environment deployment",
+  "steps": [
+    {
+      "name": "trigger-jenkins-build",
+      "description": "Trigger Jenkins build job",
+      "plugin": "jenkins",
+      "params": {
+        "action": "trigger",
+        "job": "${jenkins.jobs.build}",
+        "wait": true,
+        "timeout": 3600
+      },
+      "outputs": ["build_number", "build_url"],
+      "timeout": 3600
+    },
+    {
+      "name": "deploy-dt",
+      "description": "Deploy to DT environment",
+      "plugin": "kubernetes",
+      "condition": "${DEPLOY_DT}",
+      "params": {
+        "context": "${environments.dt.k8s_context}",
+        "namespace": "${environments.dt.namespace}",
+        "manifest": "k8s/dt/",
+        "action": "apply"
+      },
+      "timeout": 600,
+      "on_failure": "abort"
+    },
+    {
+      "name": "deploy-ut",
+      "description": "Deploy to UT environment",
+      "plugin": "kubernetes",
+      "condition": "${DEPLOY_UT}",
+      "params": {
+        "context": "${environments.ut.k8s_context}",
+        "namespace": "${environments.ut.namespace}",
+        "manifest": "k8s/ut/",
+        "action": "apply"
+      },
+      "timeout": 600,
+      "on_failure": "continue"
+    },
+    {
+      "name": "health-check",
+      "description": "Health check",
+      "plugin": "kubernetes",
+      "params": {
+        "action": "health_check",
+        "context": "${TARGET_CONTEXT}",
+        "namespace": "${TARGET_NAMESPACE}",
+        "name": "${DEPLOYMENT_NAME}",
+        "timeout": 300
+      },
+      "retries": 3,
+      "retry_interval": 30
+    }
+  ],
+  "rollback": {
+    "enabled": true,
+    "steps": [
+      {
+        "name": "rollback-k8s",
+        "command": "kubectl rollout undo deployment/${DEPLOYMENT_NAME} -n ${NAMESPACE}"
+      }
+    ]
+  }
+}

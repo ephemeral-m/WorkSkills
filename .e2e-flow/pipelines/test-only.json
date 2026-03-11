@@ -1,0 +1,10 @@
+{
+  "name": "test-only",
+  "description": "Test only pipeline",
+  "stages": ["ut", "dt"],
+  "workflow": {
+    "ut": {
+      "next": "dt"
+    }
+  }
+}

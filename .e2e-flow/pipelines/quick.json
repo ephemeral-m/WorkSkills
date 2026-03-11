@@ -1,0 +1,13 @@
+{
+  "name": "quick",
+  "description": "Quick pipeline (skip DT tests)",
+  "stages": ["sync", "build", "ut"],
+  "workflow": {
+    "sync": {
+      "next": "build"
+    },
+    "build": {
+      "next": "ut"
+    }
+  }
+}

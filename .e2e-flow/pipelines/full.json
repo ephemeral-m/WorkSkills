@@ -1,0 +1,47 @@
+{
+  "name": "full",
+  "description": "Full release pipeline",
+  "stages": ["sync", "build", "deploy", "ut", "dt"],
+  "workflow": {
+    "sync": {
+      "description": "Code sync and environment preparation",
+      "next": "build",
+      "on_failure": "notify"
+    },
+    "build": {
+      "description": "Build and package",
+      "next": "deploy",
+      "on_failure": "notify"
+    },
+    "deploy": {
+      "description": "CI/CD deployment",
+      "next": ["ut", "dt"],
+      "on_failure": "rollback"
+    },
+    "ut": {
+      "description": "Unit tests",
+      "parallel_with": "dt",
+      "on_failure": "notify"
+    },
+    "dt": {
+      "description": "DT tests",
+      "parallel_with": "ut",
+      "on_failure": "notify"
+    }
+  },
+  "hooks": {
+    "before_stage": ["echo 'Starting stage: ${STAGE}'"],
+    "after_stage": ["echo 'Completed stage: ${STAGE}'"],
+    "on_failure": ["echo 'Failed at stage: ${STAGE} - ${ERROR}'"],
+    "on_success": ["echo 'Pipeline completed successfully'"]
+  },
+  "notifications": {
+    "enabled": false,
+    "channels": [
+      {
+        "type": "email",
+        "recipients": ["team@example.com"]
+      }
+    ]
+  }
+}

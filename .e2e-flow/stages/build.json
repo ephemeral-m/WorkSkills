@@ -1,0 +1,47 @@
+{
+  "description": "Build all components",
+  "steps": [
+    {
+      "name": "build-openresty",
+      "description": "Build OpenResty modules",
+      "commands": ["cd src/openresty && make clean && make"],
+      "artifacts": ["dist/openresty/*.so"],
+      "timeout": 600,
+      "on_failure": "abort"
+    },
+    {
+      "name": "build-ace-tao",
+      "description": "Build ACE-TAO services",
+      "commands": ["cd src/corba && ./build.sh"],
+      "artifacts": ["dist/corba/bin/*"],
+      "timeout": 900,
+      "on_failure": "abort"
+    },
+    {
+      "name": "build-java",
+      "description": "Build Java backend",
+      "commands": ["cd src/backend && mvn clean package -DskipTests"],
+      "artifacts": ["dist/backend/*.war"],
+      "timeout": 600,
+      "on_failure": "abort"
+    },
+    {
+      "name": "build-vue",
+      "description": "Build Vue frontend",
+      "commands": ["cd src/frontend && npm run build"],
+      "artifacts": ["dist/frontend/*"],
+      "timeout": 300,
+      "on_failure": "abort"
+    },
+    {
+      "name": "package",
+      "description": "Package artifacts",
+      "commands": ["mkdir -p release", "tar -czvf release/build.tar.gz dist/"],
+      "artifacts": ["release/*.tar.gz"],
+      "timeout": 120
+    }
+  ],
+  "parallel_groups": [
+    ["build-openresty", "build-ace-tao", "build-java", "build-vue"]
+  ]
+}

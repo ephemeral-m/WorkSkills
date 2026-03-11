@@ -1,0 +1,23 @@
+{
+  "description": "Code sync and environment preparation",
+  "steps": [
+    {
+      "name": "git-sync",
+      "description": "Sync code repository",
+      "commands": ["git fetch --all", "git status"],
+      "on_failure": "abort"
+    },
+    {
+      "name": "deps-install",
+      "description": "Install dependencies",
+      "commands": ["pip install -r requirements.txt || true", "npm install --prefix src/frontend || true"],
+      "on_failure": "continue"
+    },
+    {
+      "name": "env-check",
+      "description": "Environment check",
+      "commands": ["python --version", "git --version"],
+      "on_failure": "continue"
+    }
+  ]
+}

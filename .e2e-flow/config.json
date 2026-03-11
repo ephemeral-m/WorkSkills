@@ -1,0 +1,31 @@
+{
+  "project": {
+    "name": "skills-demo",
+    "version": "1.0.0"
+  },
+  "components": {
+    "hello-world": {
+      "path": "src/hello_world",
+      "build": "make",
+      "language": "c++",
+      "artifacts": ["hello"],
+      "timeout": 60
+    }
+  },
+  "remote": {
+    "host": "192.168.5.14",
+    "user": "root",
+    "password": "123456",
+    "remote_path": "/home/test/skills",
+    "port": 22
+  },
+  "environments": {
+    "dt": {
+      "k8s_context": "dt-cluster",
+      "namespace": "project-dt"
+    }
+  },
+  "variables": {
+    "VERSION": "1.0.0"
+  }
+}

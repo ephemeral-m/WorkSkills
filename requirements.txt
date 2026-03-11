@@ -1,0 +1,8 @@
+# e2e-flow dependencies
+# Install with: pip install -r requirements.txt
+
+# SSH library for remote operations (cross-platform)
+paramiko>=3.0.0
+
+# Optional: YAML support (if you prefer YAML config)
+# PyYAML>=6.0

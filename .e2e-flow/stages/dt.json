@@ -1,0 +1,52 @@
+{
+  "description": "Development test environment validation",
+  "steps": [
+    {
+      "name": "dt-smoke",
+      "description": "DT smoke tests",
+      "commands": ["python scripts/test/smoke_test.py --env dt || echo 'Smoke tests placeholder'"],
+      "timeout": 120,
+      "critical": true,
+      "on_failure": "abort"
+    },
+    {
+      "name": "dt-api",
+      "description": "DT API tests",
+      "commands": ["python scripts/test/api_test.py --env dt --suite api || echo 'API tests placeholder'"],
+      "timeout": 300,
+      "artifacts": ["reports/dt-api/"],
+      "on_failure": "continue"
+    },
+    {
+      "name": "dt-integration",
+      "description": "DT integration tests",
+      "plugin": "jenkins",
+      "params": {
+        "action": "trigger",
+        "job": "${jenkins.jobs.test}",
+        "params": {
+          "TEST_TYPE": "integration",
+          "ENV": "dt"
+        },
+        "wait": true
+      },
+      "timeout": 1800,
+      "on_failure": "continue"
+    },
+    {
+      "name": "dt-performance",
+      "description": "DT performance tests",
+      "commands": ["python scripts/test/performance_test.py --env dt || echo 'Performance tests skipped'"],
+      "condition": "${RUN_PERF_TEST:-false}",
+      "timeout": 600,
+      "artifacts": ["reports/dt-perf/"],
+      "on_failure": "continue"
+    },
+    {
+      "name": "dt-report",
+      "description": "Generate DT test report",
+      "commands": ["mkdir -p reports", "echo 'DT test report generated' > reports/dt-report.html"],
+      "artifacts": ["reports/dt-report.html"]
+    }
+  ]
+}

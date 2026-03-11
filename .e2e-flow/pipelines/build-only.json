@@ -1,0 +1,10 @@
+{
+  "name": "build-only",
+  "description": "Build only pipeline",
+  "stages": ["sync", "build"],
+  "workflow": {
+    "sync": {
+      "next": "build"
+    }
+  }
+}

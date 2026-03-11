@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"D:\\\\Coding\\\\Code\\\\Skills\" && python -c \"import e2e_flow; print\\('e2e_flow imported successfully'\\); print\\('Version:', e2e_flow.__version__\\)\")",
+      "Bash(cd \"D:\\\\Coding\\\\Code\\\\Skills\" && python -m py_compile e2e_flow/__init__.py && echo \"Init OK\" && python -m py_compile e2e_flow/cli.py && echo \"CLI OK\")",
+      "Bash(which python:*)",
+      "Bash(/c/Users/孟翔鹏/AppData/Local/Microsoft/WindowsApps/python -c \"print\\('Hello'\\)\")",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'D:/Coding/Code/Skills'\\); from e2e_flow.core import ConfigLoader; print\\('OK'\\)\")",
+      "Bash(cd \"D:\\\\Coding\\\\Code\\\\Skills\" && python -c \"from e2e_flow.cli import CLI; print\\('CLI import OK'\\)\")"
+    ]
+  }
+}
