@@ -119,7 +119,7 @@ Examples:
         )
 
         # sync command
-        sync_parser = subparsers.add_parser("sync", help="Sync code and dependencies")
+        sync_parser = subparsers.add_parser("sync", help="Sync code to remote server via SSH/SFTP")
         sync_parser.add_argument(
             "--skip-deps",
             action="store_true",
@@ -127,20 +127,36 @@ Examples:
         )
         sync_parser.add_argument(
             "--branch", "-b",
-            help="Checkout to specified branch"
+            help="Branch info (stored in state)"
+        )
+        sync_parser.add_argument(
+            "--host", "-H",
+            help="Remote host address"
+        )
+        sync_parser.add_argument(
+            "--user", "-u",
+            default="root",
+            help="SSH username"
+        )
+        sync_parser.add_argument(
+            "--password", "-p",
+            help="SSH password"
+        )
+        sync_parser.add_argument(
+            "--path",
+            help="Remote directory path"
         )
 
         # build command
-        build_parser = subparsers.add_parser("build", help="Build components")
+        build_parser = subparsers.add_parser("build", help="Build components on remote server via SSH")
         build_parser.add_argument(
             "component",
             nargs="?",
-            choices=["all", "openresty", "ace-tao", "java", "vue"],
             default="all",
-            help="Component to build"
+            help="Component to build (default: all)"
         )
         build_parser.add_argument(
-            "--parallel", "-p",
+            "--parallel",
             action="store_true",
             help="Build in parallel"
         )
@@ -152,6 +168,23 @@ Examples:
         build_parser.add_argument(
             "--output", "-o",
             help="Output directory for artifacts"
+        )
+        build_parser.add_argument(
+            "--host", "-H",
+            help="Remote host address"
+        )
+        build_parser.add_argument(
+            "--user", "-u",
+            default="root",
+            help="SSH username"
+        )
+        build_parser.add_argument(
+            "--password", "-p",
+            help="SSH password"
+        )
+        build_parser.add_argument(
+            "--path",
+            help="Remote directory path"
         )
 
         # deploy command
@@ -377,7 +410,11 @@ Examples:
         result = run_sync(
             config, self.logger,
             skip_deps=args.skip_deps,
-            branch=args.branch
+            branch=args.branch,
+            remote_host=getattr(args, 'host', None),
+            remote_user=getattr(args, 'user', None),
+            remote_password=getattr(args, 'password', None),
+            remote_path=getattr(args, 'path', None)
         )
         self._output_result(result)
 
@@ -387,9 +424,13 @@ Examples:
         result = run_build(
             config, self.logger,
             component=args.component,
-            parallel=args.parallel,
-            clean=args.clean,
-            output=args.output
+            parallel=getattr(args, 'parallel', False),
+            clean=getattr(args, 'clean', False),
+            output=args.output,
+            remote_host=getattr(args, 'host', None),
+            remote_user=getattr(args, 'user', None),
+            remote_password=getattr(args, 'password', None),
+            remote_path=getattr(args, 'path', None)
         )
         self._output_result(result)
 

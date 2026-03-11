@@ -1,14 +1,16 @@
 {
   "current_branch": null,
-  "last_sync": "2026-03-12T01:06:56.104163",
+  "last_sync": "2026-03-12T01:16:04.310010",
   "last_build": {
-    "build_id": "20260312004558",
-    "timestamp": "2026-03-12T00:45:58.975705",
+    "build_id": "20260312011654",
+    "timestamp": "2026-03-12T01:16:54.803278",
     "branch": null,
     "commit": "",
     "success": true,
-    "duration": 0.00012350082397460938,
-    "artifacts": [],
+    "duration": 1.2035343647003174,
+    "artifacts": [
+      "/home/test/skills/hello_world/hello"
+    ],
     "error": ""
   },
   "deployments": {
@@ -44,10 +46,10 @@
   ],
   "current_stage": "",
   "current_step": "",
-  "pipeline_status": "idle",
+  "pipeline_status": "built",
   "error_message": "",
   "metadata": {
-    "last_remote_deploy": "2026-03-12T01:05:31.890231",
-    "host": "192.168.5.14"
+    "sync_host": "192.168.5.14",
+    "sync_path": "/home/test/skills"
   }
 }
